@@ -1,0 +1,17 @@
+
+{
+  "signatures": [
+    {
+      "sha256": "46bdbd7e7abda2b87fa2ef227de4f28be3ba4c90a2f667a0f0b7143849c81767",
+      "name": "SENTINEL-MANUAL-TEST"
+    },
+    {
+      "sha256": "25a3e207163c04bfae0c060ec3d93cbb87f0fadf24c87a3b0643f5bc8171b0b8",
+      "name": "SENTINEL-DEMO-TEST"
+    },
+    {
+      "sha256": "e167b20f1acf48f7ce0ae33a218e2c1b300b41c012ededf03e7a3522a4ebe95e",
+      "name": "RevengeRAT"
+    }
+  ]
+}

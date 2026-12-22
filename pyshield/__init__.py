@@ -1,0 +1,1 @@
+"""Sentinel Antivirus application package."""

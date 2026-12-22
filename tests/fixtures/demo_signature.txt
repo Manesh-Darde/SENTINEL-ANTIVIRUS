@@ -1,0 +1,1 @@
+PyShield harmless signature test fixture. This is not malware.

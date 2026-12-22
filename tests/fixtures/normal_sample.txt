@@ -1,0 +1,1 @@
+Ordinary harmless text used to verify the no-signature-match result.

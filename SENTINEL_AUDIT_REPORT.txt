@@ -1,0 +1,616 @@
+# SENTINEL ANTIVIRUS — COMPLETE PROJECT AUDIT REPORT
+
+**Audit Date:** 22 December 2026  
+**Project Name:** SENTINEL ANTIVIRUS  
+**Project Type:** Python-Based Desktop Antivirus Application  
+**Development Environment:** Visual Studio Code  
+**Operating System:** Windows  
+**Programming Language:** Python
+
+---
+
+# 1. EXECUTIVE SUMMARY
+
+SENTINEL ANTIVIRUS is a desktop security application developed using Python and PySide6.
+
+The application provides a graphical dashboard with file scanning, folder scanning, real-time folder monitoring, SHA-256 signature-based detection, quarantine management, scan history, and configurable settings.
+
+The project was developed incrementally through nine development stages.
+
+## Overall Development Status
+
+| Stage | Development Area | Status |
+|---|---|---|
+| Stage 1 | Project Setup and Environment | COMPLETE |
+| Stage 2 | Dashboard UI Development | COMPLETE |
+| Stage 3 | SHA-256 Detection Engine | COMPLETE |
+| Stage 4 | Real-Time Folder Monitoring | IMPLEMENTED |
+| Stage 5 | Independent File Scanner | COMPLETE |
+| Stage 6 | Quarantine Management | IMPLEMENTED |
+| Stage 7 | SQLite Scan History | IMPLEMENTED |
+| Stage 8 | Settings and Exclusions | IMPLEMENTED |
+| Stage 9 | Final Testing and Audit | IN PROGRESS |
+
+**Latest full-project test results:**
+- Tests collected: 60
+- Passed: 58
+- Failed: 2
+- Skipped: 0
+
+Two monitoring-related tests currently fail and require investigation.
+
+The project is a functional development build. It should not yet be described as a fully tested or release-ready commercial antivirus.
+
+---
+
+# 2. TECHNOLOGY STACK
+
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| GUI Framework | PySide6 |
+| File Monitoring | Watchdog |
+| Detection Algorithm | SHA-256 |
+| Signature Database | JSON |
+| Local Database | SQLite |
+| Background Processing | QThread |
+| Automated Testing | Pytest / Unittest |
+| IDE | Visual Studio Code |
+| Version Control | Git |
+
+---
+
+# 3. PROJECT DIRECTORY STRUCTURE
+
+The current project contains the following major components:
+
+- main.py
+- requirements.txt
+- .gitignore
+- SENTINEL_AUDIT_REPORT.txt
+- dashboard_audit.png
+
+**Application modules:**
+
+- scanner/
+  - detection.py
+  - scan.py
+- monitoring/
+  - file_monitor.py
+- quarantine/
+  - models.py
+  - quarantine_manager.py
+  - quarantine_store.py
+- history/
+  - history_store.py
+  - models.py
+- settings/
+  - models.py
+  - settings_manager.py
+  - settings_store.py
+- pyshield/
+  - ui/
+    - main_window.py
+    - file_scan_worker.py
+    - monitor_worker.py
+    - quarantine_worker.py
+    - scan_worker.py
+    - theme.py
+- data/
+  - signatures.json
+- samples/
+  - test_detected.txt
+  - test_normal.txt
+- tests/
+  - Test modules and fixtures
+
+The internal Python package remains named pyshield for compatibility. The application branding is SENTINEL.
+
+---
+
+# 4. STAGE 1 — PROJECT SETUP AND ENVIRONMENT
+
+**Status: COMPLETE**
+
+### Work completed
+
+- Created the project directory.
+- Configured the Python development environment.
+- Created and configured the virtual environment.
+- Installed the required Python dependencies.
+- Configured the VS Code workspace.
+- Established the project directory structure.
+- Created the main application entry point.
+
+### Dependencies
+
+- PySide6
+- Watchdog
+- Other required Python packages listed in requirements.txt.
+
+### Verification
+
+- Python environment successfully configured.
+- Application launched through main.py.
+- No startup traceback observed.
+- Pylance reported no workspace code errors during the recorded audit.
+
+**Result: Stage 1 completed successfully.**
+
+---
+
+# 5. STAGE 2 — SENTINEL DASHBOARD DEVELOPMENT
+
+**Status: COMPLETE**
+
+### Work completed
+
+- Developed the desktop graphical interface using PySide6.
+- Implemented SENTINEL ANTIVIRUS branding.
+- Created a dark red-and-black dashboard theme.
+- Added sidebar navigation.
+- Added dashboard statistics.
+- Added Quick Scan and Custom Scan controls.
+- Created the recent activity/results area.
+- Integrated background worker architecture.
+
+### Dashboard features
+
+- Total files scanned.
+- Threat detection statistics.
+- Scan error statistics.
+- Recent scan activity.
+- Scan completion information.
+
+### Verification
+
+- Dashboard launches successfully.
+- Branding and theme verified.
+- Quick Scan and Custom Scan controls present.
+- Dashboard integration tests executed.
+
+**Result: Stage 2 completed successfully.**
+
+---
+
+# 6. STAGE 3 — SHA-256 DETECTION ENGINE
+
+**Status: COMPLETE**
+
+### Work completed
+
+- Implemented SHA-256 file hashing.
+- Implemented local JSON signature database loading.
+- Implemented signature validation.
+- Implemented hash comparison.
+- Implemented detection names.
+- Implemented scan result models.
+- Implemented recursive folder scanning.
+- Implemented error handling.
+- Added harmless test fixtures.
+
+### Detection statuses
+
+| Status | Meaning |
+|---|---|
+| DETECTED | Exact hash matched a local signature |
+| NO_KNOWN_MATCH | No matching local signature found |
+| ERROR | File could not be scanned successfully |
+| EXCLUDED | File excluded by scanning rules |
+
+### Signature database
+
+Location:
+
+`data/signatures.json`
+
+Expected structure:
+
+`{"signatures": [{"sha256": "64-character-hash", "name": "DETECTION-NAME"}]}`
+
+### Test sample verification
+
+Detected sample:
+
+- File: test_detected.txt
+- SHA-256: 46bdbd7e7abda2b87fa2ef227de4f28be3ba4c90a2f667a0f0b7143849c81767
+- Result: DETECTED
+- Detection: SENTINEL-MANUAL-TEST
+
+Normal sample:
+
+- File: test_normal.txt
+- SHA-256: c283d4445e15a12c6a6dc6daee728ba18f7fa52066c757b9eea89eed8ad1d4a2
+- Result: NO_KNOWN_MATCH
+
+### Verification
+
+- SHA-256 calculation.
+- Signature loading.
+- Hash comparison.
+- Detected sample verification.
+- Normal sample verification.
+- Recursive folder scanning.
+- Missing file and missing folder handling.
+
+**Result: Stage 3 completed successfully.**
+
+---
+
+# 7. STAGE 4 — REAL-TIME FOLDER MONITORING
+
+**Status: IMPLEMENTED — FURTHER VALIDATION REQUIRED**
+
+### Work completed
+
+- Integrated Watchdog for filesystem monitoring.
+- Implemented folder monitoring.
+- Added monitoring worker functionality.
+- Implemented file creation event handling.
+- Implemented file modification event handling.
+- Integrated monitoring with the dashboard.
+- Added monitoring status updates.
+- Implemented start and stop functionality.
+- Added monitoring tests.
+
+### Monitoring functionality
+
+The monitoring component observes a selected folder and responds to filesystem events.
+
+The application can identify monitored file activity and update the corresponding dashboard statistics.
+
+### Verification
+
+Monitoring test coverage includes:
+
+- Folder creation and monitoring.
+- Normal file events.
+- Detected file events.
+- File modification events.
+- Monitoring stop behavior.
+- Monitoring status changes.
+- Dashboard monitoring statistics.
+
+### Known issue
+
+The latest full-project test execution reported failures involving:
+
+1. `test_detect_modify_live_stats_and_stop`
+2. `test_monitor_can_stop_and_restart_with_new_observer`
+
+A QThread shutdown warning was also observed.
+
+**Result: Monitoring functionality implemented, but thread lifecycle and test failures remain unresolved.**
+
+---
+
+# 8. STAGE 5 — INDEPENDENT FILE SCANNER
+
+**Status: COMPLETE**
+
+### Work completed
+
+- Developed a separate File Scanner feature.
+- Implemented independent file selection and scanning.
+- Added dedicated file scanning worker functionality.
+- Integrated file scanning with the GUI.
+- Added scanner result updates.
+- Implemented error handling.
+- Added protection against repeated scanning while a scan is active.
+- Added automated tests.
+
+### File Scanner functionality
+
+The user can select an individual file instead of scanning an entire folder.
+
+The application calculates the file's SHA-256 hash and checks it against the local signature database.
+
+### Test coverage
+
+- Detected file scanning.
+- Normal file scanning.
+- Missing file handling.
+- Directory selection rejection.
+- Inaccessible file handling.
+- Repeated scan prevention.
+- GUI result updates.
+- Detection status updates.
+- Existing dashboard and monitoring integration.
+
+### Verification
+
+The Stage 5 implementation audit reported successful execution of the file scanner tests and successful application launch.
+
+**Result: Stage 5 completed successfully.**
+
+---
+
+# 9. STAGE 6 — QUARANTINE MANAGEMENT
+
+**Status: IMPLEMENTED**
+
+### Work completed
+
+- Created the quarantine module.
+- Implemented quarantine data models.
+- Created quarantine manager functionality.
+- Implemented quarantine metadata storage.
+- Integrated quarantine-related worker functionality.
+- Added quarantine management tests.
+
+### Main components
+
+- quarantine/models.py
+- quarantine/quarantine_manager.py
+- quarantine/quarantine_store.py
+- pyshield/ui/quarantine_worker.py
+
+### Quarantine functionality
+
+The quarantine subsystem is designed to manage detected files separately from their original locations.
+
+The implementation includes quarantine management and storage components, with associated test coverage.
+
+### Verification
+
+- Quarantine module tests.
+- Quarantine storage tests.
+- Quarantine management tests.
+- Quarantine UI tests.
+
+**Result: Quarantine management components implemented. Full operational security validation and edge-case testing remain part of final verification.**
+
+---
+
+# 10. STAGE 7 — SQLITE SCAN HISTORY
+
+**Status: IMPLEMENTED**
+
+### Work completed
+
+- Created the history module.
+- Implemented history data models.
+- Implemented SQLite-based history storage.
+- Integrated history functionality into the project.
+- Added history-related tests.
+
+### Main components
+
+- history/__init__.py
+- history/history_store.py
+- history/models.py
+
+### History functionality
+
+The history subsystem provides persistent storage for scan-related records.
+
+It supports the project's scan history functionality through SQLite storage and associated data models.
+
+### Verification
+
+- History storage tests.
+- History model tests.
+- History UI tests.
+- Database-related test coverage.
+
+**Result: SQLite scan history components implemented.**
+
+---
+
+# 11. STAGE 8 — SETTINGS AND EXCLUSIONS
+
+**Status: IMPLEMENTED**
+
+### Work completed
+
+- Created the settings module.
+- Implemented settings data models.
+- Created settings manager.
+- Implemented persistent settings storage.
+- Added settings-related tests.
+- Integrated settings functionality into the application.
+
+### Main components
+
+- settings/__init__.py
+- settings/models.py
+- settings/settings_manager.py
+- settings/settings_store.py
+
+### Settings functionality
+
+The settings subsystem provides application configuration management and persistence.
+
+Scanning exclusions and settings-related behavior are supported by the project's settings implementation.
+
+### Verification
+
+- Settings manager tests.
+- Settings storage tests.
+- Settings model tests.
+- Settings UI tests.
+
+**Result: Settings and exclusions components implemented. Full configuration and exclusion edge-case validation remains part of final testing.**
+
+---
+
+# 12. STAGE 9 — FINAL TESTING AND AUDIT
+
+**Status: IN PROGRESS**
+
+The final audit covers the application, scanner, dashboard, monitoring, quarantine, history, and settings components.
+
+### 12.1 Latest Full-Project Test Execution
+
+Command:
+
+`.\.venv\Scripts\python.exe -m pytest -v`
+
+Results:
+
+| Metric | Result |
+|---|---:|
+| Tests collected | 60 |
+| Passed | 58 |
+| Failed | 2 |
+| Skipped | 0 |
+
+### 12.2 Failed Tests
+
+The following monitoring tests failed:
+
+1. `tests/test_monitoring.py::MonitoringDashboardTests::test_detect_modify_live_stats_and_stop`
+
+2. `tests/test_monitoring.py::MonitoringDashboardTests::test_monitor_can_stop_and_restart_with_new_observer`
+
+### 12.3 Runtime Warning
+
+The test execution also reported:
+
+`QThread: Destroyed while thread '' is still running`
+
+This requires investigation of worker thread shutdown and lifecycle management.
+
+### 12.4 Earlier Stage 1–3 Audit
+
+A separate focused audit executed:
+
+`python -m unittest discover -s tests -v`
+
+Results:
+
+- Total: 12
+- Passed: 12
+- Failed: 0
+
+These 12 tests belong to the earlier focused Stage 1–3 audit and are not a replacement for the latest 60-test full-project result.
+
+### 12.5 Additional Validation
+
+- Application startup verified.
+- Pylance reported no workspace code errors during the recorded audit.
+- Harmless detected and normal samples verified.
+- Dashboard scan integration tested.
+- Quarantine, history, and settings test modules included in the full-project test suite.
+
+### 12.6 Remaining Audit Items
+
+- Fix both monitoring test failures.
+- Resolve the QThread shutdown warning.
+- Verify monitoring restart and shutdown behavior.
+- Perform additional Windows permission-denied testing.
+- Perform interactive testing of all dashboard features.
+- Verify quarantine and restore behavior under additional edge cases.
+- Verify persistence across application restarts.
+- Complete final regression testing.
+
+**Result: Stage 9 remains in progress.**
+
+---
+
+# 13. SECURITY LIMITATIONS
+
+The current detection engine uses exact local SHA-256 signature matching.
+
+Important limitations:
+
+1. A modified malware file can have a different SHA-256 hash.
+2. Unknown hashes are not proof of file safety.
+3. The current signature database is small.
+4. No complete commercial antivirus engine is implemented.
+5. No behavioral detection engine has been validated.
+6. No real-time cloud reputation engine is currently integrated.
+7. MalwareBazaar automatic signature updates are deferred.
+8. No malware samples should be executed for testing.
+
+The project should be described as a signature-based antivirus development project, not a replacement for commercial endpoint protection.
+
+---
+
+# 14. GIT AND GITHUB PREPARATION
+
+### Work completed
+
+- Installed/configured Git for Windows.
+- Created .gitignore.
+- Verified virtual environment exclusion.
+- Verified SQLite database exclusion.
+- Checked sample fixtures.
+- Staged the project source files.
+- Reviewed the staged file list.
+- Updated the audit report for publication.
+
+### Excluded local files
+
+- .venv/
+- Python cache files.
+- Local SQLite databases.
+- Temporary files.
+- Environment files containing secrets.
+
+### GitHub publication status
+
+The project files have been staged.
+
+The initial commit and remote repository push are still pending.
+
+---
+
+# 15. REMAINING DEVELOPMENT WORK
+
+1. Resolve monitoring test failures.
+2. Fix QThread shutdown and restart behavior.
+3. Complete full-project regression testing.
+4. Perform additional quarantine security validation.
+5. Perform additional history and settings persistence testing.
+6. Expand the signature database using verified threat intelligence.
+7. Implement optional MalwareBazaar signature updates in a separate updater.
+8. Build a standalone Windows executable.
+9. Prepare screenshots and project documentation.
+10. Publish the project on GitHub.
+
+---
+
+# 16. FINAL PROJECT STATUS
+
+| Development Area | Status |
+|---|---|
+| Project Setup | COMPLETE |
+| Dashboard | COMPLETE |
+| SHA-256 Detection Engine | COMPLETE |
+| Real-Time Monitoring | IMPLEMENTED — ISSUES OPEN |
+| Independent File Scanner | COMPLETE |
+| Quarantine Management | IMPLEMENTED |
+| SQLite Scan History | IMPLEMENTED |
+| Settings and Exclusions | IMPLEMENTED |
+| Final Audit | IN PROGRESS |
+| GitHub Publication | PENDING |
+| Standalone EXE | PENDING |
+
+## Final Test Summary
+
+**60 tests collected**
+
+**58 passed**
+
+**2 failed**
+
+The outstanding failures are associated with real-time monitoring.
+
+## Overall Conclusion
+
+SENTINEL ANTIVIRUS has progressed from an initial desktop application setup into a multi-module security application containing scanning, monitoring, quarantine, history, and settings components.
+
+The main application and its core scanning functionality have been implemented and tested.
+
+The project has not yet completed final validation because two monitoring tests remain unresolved.
+
+The next priority is to correct these issues, complete regression testing, package the application, and publish the source code.
+
+---
+
+**PROJECT:** SENTINEL ANTIVIRUS  
+**REPORT:** COMPLETE DEVELOPMENT AUDIT  
+**DATE:** 22 DECEMBER 2026
+
+**END OF REPORT**

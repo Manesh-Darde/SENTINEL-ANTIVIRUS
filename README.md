@@ -1,32 +1,79 @@
-# SENTINEL ANTIVIRUS
+# SENTINEL Antivirus
 
-**A Python-based desktop antivirus and file monitoring application for Windows.**
+**A Python-based Windows Desktop Security Application**
 
-SENTINEL is a cybersecurity project developed using Python and PySide6. It provides a graphical interface for scanning files, identifying known file signatures, monitoring folders, managing quarantined files, and reviewing scan history.
+SENTINEL is an educational cybersecurity project designed to provide basic file scanning, hash-based threat detection, real-time folder monitoring, and quarantine management through a desktop interface.
+
+The project focuses on learning antivirus concepts, file security, threat detection, and Windows application development.
+
+---
+
+## Project Overview
+
+SENTINEL uses SHA-256 hashing to identify files matching known signatures stored in a local JSON signature database.
+
+It provides a graphical interface for scanning files, monitoring selected folders, reviewing detection history, and managing quarantined files.
 
 ## Features
 
-- **Dashboard:** Dark red-and-black interface with security statistics.
-- **Quick Scan:** Scan selected target locations.
-- **Custom Scan:** Scan user-selected locations.
-- **File Scanner:** Independently scan individual files.
-- **SHA-256 Detection:** Calculate file hashes and compare them against a local signature database.
-- **Real-Time Monitoring:** Monitor selected folders for file activity.
-- **Quarantine Management:** Manage files placed in quarantine.
-- **Scan History:** Store and review previous scan records.
-- **Settings:** Configure application preferences and exclusions.
+### 1. File Scanning
+- Quick Scan
+- Custom Folder Scan
+- Individual File Scanner
+- SHA-256 hash calculation
+- Local signature-based detection
+
+### 2. Real-Time Monitoring
+- Monitor selected folders.
+- Detect file activity.
+- Identify files matching known signatures.
+- Start, stop, and restart monitoring.
+
+### 3. Quarantine Management
+- Quarantine detected files.
+- Manage quarantined items.
+- Store quarantine records.
+
+### 4. Scan History
+- Maintain scan history using SQLite.
+- Store scan results.
+- Review previous scanning activity.
+
+### 5. Dashboard
+- Desktop graphical interface.
+- Scan statistics.
+- Monitoring status.
+- Security activity overview.
+
+### 6. Settings
+- Application configuration.
+- Scan exclusions.
+- Persistent settings storage.
+
+### 7. Windows Application Packaging
+- Windows x64 executable.
+- PyInstaller-based packaging.
+- Portable folder-based application distribution.
+- Bundled application resources.
+- Separate application data storage under `%LOCALAPPDATA%\SENTINEL`.
+
+---
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Core application |
+| Python | Core application development |
 | PySide6 | Desktop GUI |
 | SQLite | Local data storage |
-| JSON | Signature database and configuration |
-| Watchdog | File-system monitoring |
 | SHA-256 | File hashing |
-| Pytest | Testing |
+| JSON | Signature database |
+| Watchdog | File system monitoring |
+| PyInstaller | Windows executable packaging |
+| Pytest | Automated testing |
+| Git & GitHub | Version control |
+
+---
 
 ## Project Structure
 
@@ -37,118 +84,168 @@ SENTINEL-ANTIVIRUS/
 │   └── signatures.json
 │
 ├── history/
+│   ├── history_store.py
+│   └── models.py
+│
 ├── monitoring/
+│   └── file_monitor.py
+│
+├── quarantine/
+│   ├── models.py
+│   ├── quarantine_manager.py
+│   └── quarantine_store.py
+│
+├── scanner/
+│   ├── detection.py
+│   └── scan.py
+│
+├── settings/
+│   ├── models.py
+│   ├── settings_manager.py
+│   └── settings_store.py
+│
 ├── pyshield/
 │   └── ui/
-├── quarantine/
-├── samples/
-├── scanner/
-├── settings/
+│       ├── main_window.py
+│       ├── file_scan_worker.py
+│       ├── monitor_worker.py
+│       ├── quarantine_worker.py
+│       ├── scan_worker.py
+│       └── theme.py
+│
 ├── tests/
 │
+├── app_paths.py
 ├── main.py
 ├── requirements.txt
-├── SENTINEL_AUDIT_REPORT.txt
+├── SENTINEL.spec
+├── PACKAGING.md
 └── README.md
 ```
 
-## Installation
+---
 
-### 1. Clone the Repository
+## Installation and Usage
+
+### Option 1: Windows Executable
+
+Download the latest Windows x64 package from the GitHub Releases section.
+
+1. Download `SENTINEL-Windows-x64.zip`.
+2. Extract the ZIP file.
+3. Open the extracted folder.
+4. Run `SENTINEL.exe`.
+
+No separate Python installation should be required for the packaged application.
+
+### Option 2: Run from Source
+
+**Requirements:**
+- Python 3.10 or compatible version used by the project.
+- Windows operating system.
+- Git.
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/Manesh-Darde/SENTINEL-ANTIVIRUS.git
 ```
 
-### 2. Open the Project Folder
+Navigate into the project:
 
 ```bash
 cd SENTINEL-ANTIVIRUS
 ```
 
-### 3. Create a Virtual Environment
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-### 4. Activate the Environment (Windows PowerShell)
+Activate it on Windows:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.venv\Scripts\Activate.ps1
 ```
 
-### 5. Install Dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Run SENTINEL
+Run SENTINEL:
 
 ```bash
 python main.py
 ```
 
-## Detection Method
+---
 
-SENTINEL currently uses SHA-256 hash-based detection.
+## Testing
 
-The scanner calculates a file's SHA-256 hash and compares it with entries in the local JSON signature database.
+SENTINEL includes automated tests using Pytest.
 
-Possible scan results include:
+Run the test suite:
 
-- **DETECTED:** A matching signature was found.
-- **NO_KNOWN_MATCH:** No matching signature was found in the local database.
-- **ERROR:** The file could not be scanned successfully.
-- **EXCLUDED:** The file was excluded according to application settings.
+```bash
+pytest -v
+```
 
-**Important:** NO_KNOWN_MATCH does not guarantee that a file is safe. The current detection engine is based on known local signatures and does not provide comprehensive malware detection.
+**Latest reported automated test result:**
+- 62 tests passed.
+- 0 tests failed.
 
-## Testing Status
-
-The project has an automated test suite covering its main components.
-
-**Latest recorded test results (22 December 2026):**
-
-- Total tests: 60
-- Passed: 58
-- Failed: 2
-
-Two monitoring-related tests currently require further investigation. A QThread shutdown warning was also observed.
-
-Testing and debugging are ongoing.
-
-## Security Limitations
-
-- Detection currently relies on local SHA-256 signatures.
-- Unknown or modified malware may not be detected.
-- No cloud-based threat intelligence integration is currently implemented.
-- This project is intended for educational and development purposes.
-- It should not replace a professional antivirus or endpoint protection solution.
-
-## Future Improvements
-
-- Improve malware detection capabilities.
-- Expand the signature database.
-- Resolve monitoring and thread-management test failures.
-- Add additional security analysis features.
-- Improve reporting and logging.
-- Package the application as a Windows executable.
-
-## Project Information
-
-**Project Name:** SENTINEL ANTIVIRUS  
-**Language:** Python  
-**Platform:** Windows  
-**Project Type:** Cybersecurity / Desktop Application
-
-## Author
-
-**Manesh Darde**
-
-GitHub: https://github.com/Manesh-Darde
+Refer to `BUILD-TEST-REPORT.md` for the recorded build and testing details.
 
 ---
 
-*Developed as a cybersecurity learning and development project.*
+## Detection Limitations
+
+SENTINEL currently uses local SHA-256 signature matching.
+
+This means:
+
+- It detects files whose hashes match entries in its local signature database.
+- It does not provide comprehensive malware detection.
+- Unknown or unmatched files are not guaranteed to be safe.
+- It does not replace professional antivirus or endpoint protection software.
+
+---
+
+## Security Notice
+
+SENTINEL is an educational cybersecurity project developed for learning and demonstration purposes.
+
+**Important:** Keep Windows Defender or another trusted security solution enabled. Do not rely on SENTINEL as your only antivirus protection.
+
+Use harmless test files when evaluating the application.
+
+---
+
+## Future Improvements
+
+- Expanded malware signature database.
+- Threat intelligence integration.
+- Improved detection capabilities.
+- Enhanced monitoring and alerting.
+- Additional security analysis features.
+- Further Windows compatibility testing.
+
+---
+
+## Developer
+
+**Project:** SENTINEL Antivirus  
+**Category:** Cybersecurity / Desktop Security Application  
+**Language:** Python  
+**Platform:** Windows x64
+
+---
+
+## Repository
+
+GitHub: https://github.com/Manesh-Darde/SENTINEL-ANTIVIRUS
+
+**SENTINEL Antivirus — Learn. Detect. Protect.**

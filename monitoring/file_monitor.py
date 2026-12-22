@@ -14,10 +14,11 @@ from watchdog.events import FileSystemEvent, FileSystemEventHandler
 from watchdog.observers import Observer
 from watchdog.observers.api import BaseObserver
 
+from app_paths import user_data_dir
 from scanner.scan import ScanRecord, ScanStatus, scan_file
 
 
-APP_ROOT = Path(__file__).resolve().parent.parent
+APP_ROOT = user_data_dir()
 _APP_OUTPUT_FOLDERS = tuple(APP_ROOT / name for name in ("logs", "reports", "quarantine"))
 _IGNORED_DIRECTORY_NAMES = {".git", ".venv", "__pycache__"}
 

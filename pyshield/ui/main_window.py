@@ -1256,9 +1256,9 @@ class MainWindow(QMainWindow):
         ):
             self.statusBar().showMessage("Folder monitoring is already starting or active.", 5000)
             return
-        if not self._monitored_folder:
+        if not self._monitored_folder or not Path(self._monitored_folder).is_dir():
             self._choose_monitor_folder()
-            if not self._monitored_folder:
+            if not self._monitored_folder or not Path(self._monitored_folder).is_dir():
                 return
 
         folder = Path(self._monitored_folder)

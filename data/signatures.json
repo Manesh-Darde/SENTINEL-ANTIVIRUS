@@ -12,6 +12,14 @@
     {
       "sha256": "e167b20f1acf48f7ce0ae33a218e2c1b300b41c012ededf03e7a3522a4ebe95e",
       "name": "RevengeRAT"
+    },
+    {
+      "sha256": "e167b20f1acf48f7ce0ae33a218e2c1b300b41c012ededf03e7a3522a4ebe95e",
+      "name": "MalwareBazaar-Documented-Sample"
+    },
+    {
+      "sha256": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+      "name": "EICAR-ANTIVIRUS-TEST"
     }
   ]
 }

@@ -6,8 +6,9 @@ import json
 from pathlib import Path
 from typing import cast
 
+from app_paths import resource_path
 
-DEFAULT_SIGNATURES_PATH = Path(__file__).resolve().parent.parent / "data" / "signatures.json"
+DEFAULT_SIGNATURES_PATH = resource_path("data", "signatures.json")
 
 
 class SignatureDatabaseError(Exception):

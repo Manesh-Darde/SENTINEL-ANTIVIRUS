@@ -7,6 +7,7 @@ import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
+from app_paths import default_database_path
 from scanner.scan import ScanRecord
 
 from .models import HistoryRecord
@@ -30,7 +31,7 @@ class HistoryStore:
 
     def __init__(self, database_path: Path | str | None = None) -> None:
         if database_path is None:
-            database_path = Path(__file__).resolve().parent.parent / "data" / "sentinel_history.db"
+            database_path = default_database_path("sentinel_history.db")
         self.database_path = Path(database_path).resolve()
         self.database_path.parent.mkdir(parents=True, exist_ok=True)
         self._initialize()

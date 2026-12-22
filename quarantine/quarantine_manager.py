@@ -10,6 +10,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
+from app_paths import user_data_dir
 from scanner.scan import ScanRecord, ScanStatus
 
 from .models import QuarantineRecord
@@ -31,7 +32,7 @@ class QuarantineManager:
         application_root: Path | str | None = None,
         quarantine_dir: Path | str | None = None,
     ) -> None:
-        root = Path(application_root).resolve() if application_root else Path(__file__).resolve().parent.parent
+        root = Path(application_root).resolve() if application_root else user_data_dir()
         self.root = root
         self.quarantine_dir = (Path(quarantine_dir).resolve() if quarantine_dir else root / "quarantine").resolve()
         self.payload_dir = (self.quarantine_dir / "payloads").resolve()
